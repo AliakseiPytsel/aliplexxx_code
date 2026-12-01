@@ -7,7 +7,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.notes"
+        applicationId = "com.example.notes3"
         minSdk = 26
         targetSdk = 34
         versionCode = 1

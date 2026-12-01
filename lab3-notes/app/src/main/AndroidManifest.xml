@@ -9,7 +9,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Notes">
 
-        <!-- Единственная Activity приложения (Single Activity). Все экраны — фрагменты. -->
+        <!-- Единственная Activity: все экраны сделаны фрагментами -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

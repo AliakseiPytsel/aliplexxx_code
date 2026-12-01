@@ -19,16 +19,15 @@
 Изначально курсор стоит **перед первой строкой** (позиция −1), поэтому типичный цикл чтения:
 
 ```java
-try (Cursor cursor = db.rawQuery("SELECT ... FROM notes", null)) {   // закроется сам
-    while (cursor.moveToNext()) {
-        long id = cursor.getLong(cursor.getColumnIndexOrThrow("_id"));
-        String title = cursor.getString(cursor.getColumnIndexOrThrow("title"));
-    }
+Cursor cursor = db.query("notes", null, null, null, null, null, "date DESC");
+while (cursor.moveToNext()) {
+    long id = cursor.getLong(cursor.getColumnIndexOrThrow("_id"));
+    String title = cursor.getString(cursor.getColumnIndexOrThrow("title"));
 }
+cursor.close();
 ```
 
-В проекте так читаются заметки в `NotesRepository.getNotes()` и `readNote(Cursor)`; `isNull()` нужен для
-колонки `category_id`, которая может быть `NULL` («Без категории»).
+В проекте так читаются заметки в `DatabaseHelper.getNotes()` и `readNote(Cursor)`.
 
 ## 2. Опишите класс SQLiteOpenHelper
 
@@ -49,9 +48,9 @@ try (Cursor cursor = db.rawQuery("SELECT ... FROM notes", null)) {   // закр
 База открывается лениво — при первом вызове одного из этих методов, — и именно тогда при необходимости
 вызывается `onCreate` или `onUpgrade`. `close()` закрывает соединение.
 
-В проекте это `DatabaseHelper`: две таблицы (`categories`, `notes`), внешний ключ
-`notes.category_id → categories._id ON DELETE SET NULL`, стартовые категории в `onCreate`.
-Помощник сделан одиночкой (Singleton) с `ApplicationContext`, чтобы все экраны использовали одно соединение.
+В проекте это `DatabaseHelper`: в `onCreate` создаётся таблица `notes`
+(`_id`, `title`, `content`, `category`, `date`, `position`), там же лежат все запросы к ней
+(`getNotes`, `addNote`, `updateNote`, `deleteNote`, `savePositions`).
 
 ## 3. Какой View используется для отображения списка?
 
@@ -74,8 +73,8 @@ try (Cursor cursor = db.rawQuery("SELECT ... FROM notes", null)) {   // закр
 | `DiffUtil` / `ListAdapter` | вычисляют разницу между старым и новым списком и вызывают точечные `notifyItem…` |
 | `ItemTouchHelper` | жесты: перетаскивание (drag&drop) и смахивание (swipe) |
 
-В проекте: `RecyclerView` + `LinearLayoutManager` + `NotesAdapter` (два типа ViewHolder: заголовок группы
-и заметка) + `DiffUtil` + `ItemTouchHelper`.
+В проекте: `RecyclerView` + `LinearLayoutManager` + `NotesAdapter` (с `NoteViewHolder`) + `ItemTouchHelper`
+для перетаскивания.
 
 ## 5. Основные методы класса RecyclerView.Adapter
 
@@ -90,7 +89,7 @@ try (Cursor cursor = db.rawQuery("SELECT ... FROM notes", null)) {   // закр
 
 Часто используемые:
 
-- `getItemViewType(int position)` — тип элемента, если в списке разные макеты (у нас заголовок/заметка);
+- `getItemViewType(int position)` — тип элемента, если в списке разные макеты;
 - `getItemId(int)` + `setHasStableIds(true)` — стабильные id элементов;
 - методы уведомления об изменениях: `notifyDataSetChanged()`, `notifyItemInserted(pos)`,
   `notifyItemRemoved(pos)`, `notifyItemChanged(pos)`, `notifyItemMoved(from, to)`,
@@ -110,8 +109,7 @@ try (Cursor cursor = db.rawQuery("SELECT ... FROM notes", null)) {   // закр
 3. знает свою позицию: `getBindingAdapterPosition()` / `getAbsoluteAdapterPosition()`, тип
    `getItemViewType()` и корневой View `itemView`.
 
-В проекте `NoteViewHolder` хранит заголовок, дату, текст, метку категории и «ручку» перетаскивания, а также
-вешает обработчик нажатия (открыть заметку) и касания ручки (начать drag&drop).
+В проекте `NoteViewHolder` хранит заголовок группы, заголовок заметки, дату, текст и категорию.
 
 ## 7. Для чего используется LayoutInflater?
 
@@ -128,8 +126,7 @@ View view = LayoutInflater.from(parent.getContext())
 добавляет сам список, во фрагменте — FragmentManager).
 
 Где используется: `Activity.setContentView()` (внутри), `Fragment.onCreateView()`,
-`Adapter.onCreateViewHolder()`, создание View для диалогов и динамических элементов (у нас — чипы
-категорий из `chip_filter.xml`).
+`Adapter.onCreateViewHolder()`, создание View для диалогов и динамических элементов.
 
 ## 8. Сущности, с которыми взаимодействует Room DB (Entity, DAO, Database)
 
@@ -169,7 +166,7 @@ View view = LayoutInflater.from(parent.getContext())
   Миграции между версиями описываются объектами `Migration`. По умолчанию Room запрещает запросы в главном
   потоке.
 
-Соответствие с нашим проектом: `Note` ≈ Entity, `NotesRepository` ≈ DAO, `DatabaseHelper` ≈ Database.
+Соответствие с нашим проектом: `Note` ≈ Entity, методы `DatabaseHelper` (`getNotes`, `addNote`…) ≈ DAO, сам `DatabaseHelper` ≈ Database.
 
 ## 9. В чём разница между ListView и RecyclerView?
 
@@ -186,5 +183,4 @@ View view = LayoutInflater.from(parent.getContext())
 | Где находится | в Android SDK | в библиотеке AndroidX (обновляется отдельно) |
 
 Итог: `RecyclerView` гибче и быстрее на больших списках, поэтому `ListView` сейчас считается устаревшим.
-В лабораторной drag&drop, смахивание для удаления, анимации и группировка по категориям сделаны средствами
-именно RecyclerView.
+В лабораторной drag&drop сделан средствами именно RecyclerView (`ItemTouchHelper`).

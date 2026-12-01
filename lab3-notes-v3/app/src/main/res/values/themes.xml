@@ -1,0 +1,6 @@
+<resources>
+    <!-- Тема со стандартной верхней панелью (ActionBar) -->
+    <style name="Theme.Notes" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/teal</item>
+    </style>
+</resources>

@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Заметки</string>
+    <string name="title_add">Новая заметка</string>
+    <string name="title_edit">Редактирование</string>
+
+    <string name="search_hint">Поиск</string>
+    <string name="group">Группировать по категориям</string>
+    <string name="empty">Заметок нет</string>
+    <string name="add_note">Добавить заметку</string>
+
+    <string name="hint_title">Заголовок</string>
+    <string name="hint_content">Текст заметки</string>
+    <string name="category">Категория</string>
+    <string name="save">Сохранить</string>
+    <string name="delete">Удалить</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete_question">Удалить заметку?</string>
+    <string name="error_title">Введите заголовок</string>
+
+    <!-- Порядок важен: NotesListFragment.getSort() выбирает сортировку по номеру пункта (0 — по дате, 1 — по заголовку) -->
+    <string-array name="sort_options">
+        <item>Сначала новые</item>
+        <item>По заголовку (А–Я)</item>
+    </string-array>
+
+    <string-array name="categories">
+        <item>Без категории</item>
+        <item>Работа</item>
+        <item>Учёба</item>
+        <item>Личное</item>
+        <item>Покупки</item>
+    </string-array>
+</resources>

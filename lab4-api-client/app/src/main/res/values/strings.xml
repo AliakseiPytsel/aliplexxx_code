@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Космические новости</string>
+    <string name="details_title">Статья</string>
+
+    <string name="search_hint">Поиск: Mars, Starship, ISS…</string>
+    <string name="retry">Повторить</string>
+    <string name="nothing_found">Ничего не найдено</string>
+    <!-- %1$s — источник, %2$s — дата -->
+    <string name="article_meta">%1$s · %2$s</string>
+
+    <string name="published_at">Опубликовано: %1$s</string>
+    <string name="updated_at">Обновлено: %1$s</string>
+    <string name="authors">Авторы: %1$s</string>
+    <string name="featured">★ Избранная статья</string>
+    <string name="open_in_browser">Читать полностью на сайте</string>
+    <string name="no_browser">Не найден браузер, чтобы открыть ссылку</string>
+</resources>

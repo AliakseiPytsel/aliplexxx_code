@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- звёзды -->
+    <path android:fillColor="#FFFFFF" android:pathData="M34,34m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M76,38m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M72,74m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" />
+    <!-- планета -->
+    <path android:fillColor="#6FA8FF" android:pathData="M54,54m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0" />
+    <!-- кольцо -->
+    <group android:pivotX="54" android:pivotY="54" android:rotation="-20">
+        <path
+            android:pathData="M28,54a26,7 0,1 0,52 0a26,7 0,1 0,-52 0"
+            android:strokeWidth="3"
+            android:strokeColor="#FFC870" />
+    </group>
+</vector>

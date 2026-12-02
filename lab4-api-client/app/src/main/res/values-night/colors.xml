@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#AEC6FF</color>
+    <color name="on_brand">#00285E</color>
+    <color name="toolbar_background">#0B1D3A</color>
+    <color name="placeholder">#2A3140</color>
+    <color name="featured">#FFB95C</color>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.SpaceNews" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorOnPrimary">@color/on_brand</item>
+    </style>
+
+    <!-- Скруглённые углы у картинок в списке -->
+    <style name="ShapeAppearance.SpaceNews.Thumbnail" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+</resources>

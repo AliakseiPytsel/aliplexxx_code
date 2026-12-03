@@ -69,6 +69,7 @@ app/src/test/java/com/example/spacenews/
 
 Ответы на контрольные вопросы: [`docs/answers.md`](docs/answers.md) (Word: `docs/lab4-otvety-na-voprosy.docx`).
 Полный разбор для защиты: [`docs/guide.md`](docs/guide.md) (Word: `docs/lab4-polnyi-razbor.docx`).
+Каждая папка и каждая строка кода (таблицы «№ — код — что делает»): `docs/lab4-kazhdaya-papka-i-stroka.docx`.
 Архив проекта без документов: `SpaceNews.zip` в корне репозитория.
 
 ## Как запустить
